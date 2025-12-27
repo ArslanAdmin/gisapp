@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="800" prefWidth="1200" spacing="0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gisapp.controller.MainController">
+
+    <!-- Верхняя панель -->
+    <HBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 8; -fx-min-height: 40;">
+        <Button onAction="#saveProject" style="-fx-text-fill: white; -fx-background-color: #27ae60;" text="Сохранить">
+            <graphic>
+                <Label style="-fx-text-fill: white;">💾</Label>
+            </graphic>
+        </Button>
+
+        <Button onAction="#loadProject" style="-fx-text-fill: white; -fx-background-color: #3498db;" text="Открыть">
+            <graphic>
+                <Label style="-fx-text-fill: white;">📂</Label>
+            </graphic>
+        </Button>
+
+        <Label fx:id="weightedScoreLabel" style="-fx-text-fill: white; -fx-padding: 0 10 0 0;" text="Взвешенный показатель: 0.00" />
+
+        <Label fx:id="coordinatesLabel" style="-fx-text-fill: white; -fx-padding: 0 20 0 0;" text="Широта: 0.000000, Долгота: 0.000000" />
+
+        <Label fx:id="statusLabel" style="-fx-text-fill: #ecf0f1; -fx-font-style: italic;" text="Готов" />
+    </HBox>
+
+    <!-- Основная область -->
+    <SplitPane dividerPositions="0.25, 0.7" prefHeight="760" VBox.vgrow="ALWAYS">
+
+        <!-- Левая панель (Слои и объекты) -->
+        <VBox maxWidth="300" minWidth="200" prefWidth="250" spacing="10" style="-fx-padding: 10;">
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Слои" />
+            <ListView fx:id="layerListView" prefHeight="250" VBox.vgrow="ALWAYS" />
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Объекты в активном слое" />
+            <ListView fx:id="objectListView" prefHeight="250" VBox.vgrow="ALWAYS" />
+        </VBox>
+
+        <!-- Центральная панель (Карта и инструменты) -->
+        <VBox spacing="10" style="-fx-padding: 10;" VBox.vgrow="ALWAYS">
+            <!-- Панель инструментов -->
+            <HBox alignment="CENTER_LEFT" spacing="5">
+                <Label style="-fx-font-weight: bold; -fx-padding: 0 10 0 0;" text="Инструменты:" />
+
+                <HBox spacing="5">
+                    <Button fx:id="selectButton" minWidth="80" onAction="#setToolSelect" text="Выделение" />
+                    <Button fx:id="pointButton" minWidth="70" onAction="#setToolPoint" text="Точка" />
+                    <Button fx:id="lineButton" minWidth="70" onAction="#setToolLine" text="Линия" />
+                    <Button fx:id="polygonButton" minWidth="80" onAction="#setToolPolygon" text="Полигон" />
+                </HBox>
+
+
+
+                <HBox alignment="CENTER_LEFT" spacing="5">
+                    <Label style="-fx-padding: 0 5 0 0;" text="Слой:" />
+                    <ComboBox fx:id="layerComboBox" minWidth="120" onAction="#changeLayer" prefHeight="25.0" prefWidth="120.0" />
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="5">
+                    <Label style="-fx-padding: 0 5 0 0;" text="Название:" />
+                    <TextField fx:id="nameField" minWidth="150" prefWidth="200" promptText="Введите название" />
+                </HBox>
+            </HBox>
+
+            <!-- Холст для карты -->
+            <BorderPane style="-fx-border-color: #bdc3c7; -fx-border-radius: 4; -fx-border-width: 1;" VBox.vgrow="ALWAYS">
+                <Canvas fx:id="canvas" height="600" width="800" BorderPane.alignment="CENTER" />
+            </BorderPane>
+
+            <!-- Панель управления -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-min-height: 40;">
+                <Button minWidth="120" onAction="#deleteSelectedObject" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Удалить выделенное">
+                    <tooltip>
+                        <Tooltip text="Удалить выбранный объект" />
+                    </tooltip>
+                </Button>
+                <Button minWidth="100" onAction="#editObject" style="-fx-background-color: #9b59b6; -fx-text-fill: white;" text="Редактировать">
+                    <tooltip>
+                        <Tooltip text="Редактировать объект" />
+                    </tooltip>
+                </Button>
+                <Button fx:id="analyzeButton" mnemonicParsing="false" onAction="#showDataAnalysis" style="-fx-background-color: green;" text="Анализ данных" textFill="WHITE">
+                    <tooltip>
+                        <Tooltip text="Открыть сводку и анализ данных" />
+                    </tooltip>
+                </Button>
+                <Button minWidth="100" onAction="#clearMap" style="-fx-background-color: #e67e22; -fx-text-fill: white;" text="Очистить карту">
+                    <tooltip>
+                        <Tooltip text="Очистить все объекты" />
+                    </tooltip>
+                </Button>
+
+                    <Button minWidth="30" onAction="#zoomIn" text="+">
+                        <tooltip>
+                            <Tooltip text="Увеличить масштаб" />
+                        </tooltip>
+                    </Button>
+                    <Button minWidth="30" onAction="#zoomOut" text="-">
+                        <tooltip>
+                            <Tooltip text="Уменьшить масштаб" />
+                        </tooltip>
+                    </Button>
+                    <Button minWidth="30" onAction="#zoomFit" text="⤢">
+                        <tooltip>
+                            <Tooltip text="Приблизить ко всем объектам" />
+                        </tooltip>
+                    </Button>
+
+            </HBox>
+        </VBox>
+
+        <!-- Правая панель (Поиск и информация) -->
+        <VBox maxWidth="300" minWidth="200" prefWidth="250" spacing="10" style="-fx-padding: 10;">
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Поиск объектов" />
+            <HBox spacing="5">
+                <TextField fx:id="searchField" promptText="Введите название..." HBox.hgrow="ALWAYS">
+                    <tooltip>
+                        <Tooltip text="Поиск по названию объекта" />
+                    </tooltip>
+                </TextField>
+                <Button minWidth="60" onAction="#performSearch" text="Найти">
+                    <tooltip>
+                        <Tooltip text="Выполнить поиск" />
+                    </tooltip>
+                </Button>
+                <Button minWidth="30" onAction="#clearSearch" text="X">
+                    <tooltip>
+                        <Tooltip text="Очистить поиск" />
+                    </tooltip>
+                </Button>
+            </HBox>
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14;" text="Информация" />
+            <TextArea fx:id="infoTextArea" editable="false" prefHeight="300" style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;" wrapText="true" VBox.vgrow="ALWAYS">
+                <tooltip>
+                    <Tooltip text="Информация о выбранном объекте" />
+                </tooltip>
+            </TextArea>
+        </VBox>
+    </SplitPane>
+</VBox>

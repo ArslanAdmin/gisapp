@@ -1,0 +1,61 @@
+/* styles.css */
+
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 12px;
+}
+
+/* Стиль для активной кнопки инструмента */
+.active-tool {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Стиль для верхней панели */
+#topToolbar {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 8px;
+}
+
+/* Стиль для кнопок */
+.button {
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 12px;
+}
+
+/* Стиль для полей ввода */
+.text-field, .combo-box {
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-color: #bdc3c7;
+    -fx-padding: 4px;
+}
+
+/* Стиль для списков */
+.list-view {
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+}
+
+/* Стиль для текстовой области */
+.text-area {
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+}
+
+/* Стиль для разделителей */
+.separator {
+    -fx-background-color: #bdc3c7;
+}
+
+/* Стиль для меток */
+.label {
+    -fx-text-fill: #2c3e50;
+}
+
+/* Стиль для заголовков */
+.label.title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
